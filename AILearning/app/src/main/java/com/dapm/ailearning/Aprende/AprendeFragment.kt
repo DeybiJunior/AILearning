@@ -15,7 +15,9 @@ import androidx.lifecycle.ViewModelProvider
 import com.dapm.ailearning.Datos.Leccion
 import com.dapm.ailearning.Datos.LeccionViewModel
 import com.dapm.ailearning.Inicio.SeleccionTemaActivity
+import com.dapm.ailearning.MainActivity
 import com.dapm.ailearning.R
+import com.dapm.ailearning.SolicitudApi.GeminiApiKeyStorage
 import com.google.android.material.button.MaterialButton
 
 class AprendeFragment : Fragment() {
@@ -62,8 +64,12 @@ class AprendeFragment : Fragment() {
 
             // Configurar el botón para redirigir a SeleccionTemaActivity
             btnSeleccionTema.setOnClickListener {
-                val intent = Intent(requireContext(), SeleccionTemaActivity::class.java)
-                startActivity(intent)
+                if (GeminiApiKeyStorage.get(requireContext()) == null) {
+                    (activity as? MainActivity)?.openGeminiApiKeySetup()
+                } else {
+                    val intent = Intent(requireContext(), SeleccionTemaActivity::class.java)
+                    startActivity(intent)
+                }
             }
 
 

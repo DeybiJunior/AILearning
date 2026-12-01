@@ -7,6 +7,8 @@ import com.google.android.material.bottomnavigation.BottomNavigationView
 
 class MainActivity : AppCompatActivity() {
 
+    private var openGeminiApiKeyDialogWhenProfileVisible = false
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
@@ -56,6 +58,17 @@ class MainActivity : AppCompatActivity() {
                 }
             }
         })
+    }
+
+    fun openGeminiApiKeySetup() {
+        openGeminiApiKeyDialogWhenProfileVisible = true
+        findViewById<ViewPager2>(R.id.view_pager).currentItem = 2
+    }
+
+    fun consumeOpenGeminiApiKeyDialogRequest(): Boolean {
+        val shouldOpen = openGeminiApiKeyDialogWhenProfileVisible
+        openGeminiApiKeyDialogWhenProfileVisible = false
+        return shouldOpen
     }
 
     // Actualiza los íconos del BottomNavigationView

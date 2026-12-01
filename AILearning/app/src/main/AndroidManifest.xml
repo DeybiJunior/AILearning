@@ -44,8 +44,6 @@
         <activity android:name=".Login.InicioSesionActivity" />
         <activity android:name=".Login.RegistroActivity" />
 
-        <!-- Consider removing fragments/adapters from manifest -->
-        <activity android:name=".Perfil.PerfilFragment" /> <!-- Should be a fragment, remove -->
         <activity android:name=".Perfil.SeleccionDocenteActivity" />
         <activity android:name=".Inicio.SeleccionTemaActivity" />
         <activity android:name=".Inicio.BusquedaLeccionActivity" />

@@ -24,6 +24,7 @@ import androidx.lifecycle.lifecycleScope
 import com.dapm.ailearning.Datos.AppDatabase
 import com.dapm.ailearning.Datos.LeccionDao
 import com.dapm.ailearning.Login.InicioSesionActivity
+import com.dapm.ailearning.MainActivity
 import com.dapm.ailearning.R
 import com.dapm.ailearning.SolicitudApi.GeminiApiKeyStorage
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -72,6 +73,10 @@ class PerfilFragment : Fragment() {
         super.onResume()
         cargarNombreDocente()
         cargarDificultad()
+
+        if ((activity as? MainActivity)?.consumeOpenGeminiApiKeyDialogRequest() == true) {
+            view?.post { mostrarDialogoApiKey() }
+        }
     }
 
     override fun onCreateView(

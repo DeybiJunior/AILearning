@@ -11,7 +11,9 @@ import android.widget.Button
 import android.widget.TextView
 import androidx.cardview.widget.CardView
 import androidx.fragment.app.Fragment
+import com.dapm.ailearning.MainActivity
 import com.dapm.ailearning.R
+import com.dapm.ailearning.SolicitudApi.GeminiApiKeyStorage
 
 class InicioFragment : Fragment() {
     private lateinit var txtNombreUsuario: TextView
@@ -31,30 +33,20 @@ class InicioFragment : Fragment() {
         val btnOpcion2 = view.findViewById<Button>(R.id.btnOpcion2)
         val cardOpcion1: CardView = view.findViewById(R.id.cardOpcion1)
         val cardOpcion2: CardView = view.findViewById(R.id.cardOpcion2)
-        // Navegación a SeleccionTemaActivity
         btnOpcion1.setOnClickListener {
-            activity?.let { context ->
-                val intent = Intent(context, SeleccionTemaActivity::class.java)
-                startActivity(intent)
-            }
+            abrirCrearLecciones()
         }
 
-        // Navegación a BusquedaLeccionActivity
         btnOpcion2.setOnClickListener {
-            val intent = Intent(activity, HistorialLeccionesActivity::class.java)
-            startActivity(intent)
+            abrirHistorialLecciones()
         }
 
         cardOpcion1.setOnClickListener {
-            activity?.let { context ->
-                val intent = Intent(context, SeleccionTemaActivity::class.java)
-                startActivity(intent)
-            }
+            abrirCrearLecciones()
         }
 
         cardOpcion2.setOnClickListener {
-            val intent = Intent(activity, HistorialLeccionesActivity::class.java)
-            startActivity(intent)
+            abrirHistorialLecciones()
         }
         txtNombreUsuario = view.findViewById(R.id.txtNombreUsuario)
 
@@ -75,6 +67,24 @@ class InicioFragment : Fragment() {
         val sharedTema = activity?.getSharedPreferences("tema", android.content.Context.MODE_PRIVATE)
         val temaEstudio = sharedTema?.getString("temaEstudio", "")
         Log.d("InicioFragment", "tema: $temaEstudio")
+    }
+
+    private fun abrirCrearLecciones() {
+        if (GeminiApiKeyStorage.get(requireContext()) == null) {
+            (activity as? MainActivity)?.openGeminiApiKeySetup()
+            return
+        }
+
+        startActivity(Intent(requireContext(), SeleccionTemaActivity::class.java))
+    }
+
+    private fun abrirHistorialLecciones() {
+        if (GeminiApiKeyStorage.get(requireContext()) == null) {
+            (activity as? MainActivity)?.openGeminiApiKeySetup()
+            return
+        }
+
+        startActivity(Intent(requireContext(), HistorialLeccionesActivity::class.java))
     }
 
     // Función para guardar usuario offline
