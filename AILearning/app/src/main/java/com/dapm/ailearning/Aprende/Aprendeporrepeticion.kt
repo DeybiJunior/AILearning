@@ -558,7 +558,7 @@ class Aprendeporrepeticion : AppCompatActivity() {
         return texto
             .replace(Regex("[^a-zA-Z0-9áéíóúñü ]"), "") // Quita todos los símbolos y caracteres no deseados
             .trim() // Elimina espacios al inicio y al final
-            .toLowerCase() // Convierte a minúsculas
+            .lowercase() // Convierte a minúsculas
     }
 
 
